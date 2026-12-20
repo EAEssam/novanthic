@@ -187,6 +187,19 @@ html,body{overflow-x:hidden}
 .works .card:nth-child(2) h3{font:700 38px/1.05 Inter,sans-serif;letter-spacing:-.045em;color:#0e3b36;font-style:normal}
 .stats{padding-top:clamp(80px,11vw,160px);padding-bottom:0}.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.sti{background:#f4f4f7;border-radius:36px;padding:clamp(28px,3.4vw,48px)}.sti:nth-child(2){background:var(--v);color:#fff}.sti:nth-child(3){background:var(--ink);color:#fff}.stn{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(64px,8vw,128px);letter-spacing:-.05em;line-height:.9;white-space:nowrap}.sti p{margin-top:16px;font-size:clamp(16px,1.3vw,19px);line-height:1.4;color:var(--mut);max-width:28ch}.sti:nth-child(2) p{color:#e4ddff}.sti:nth-child(3) p{color:#a8a8b3}.stsrc{margin-top:14px;font-size:13px;color:var(--mut)}.stats+.qz-wrap{padding-top:clamp(40px,5vw,72px)}@media(max-width:800px){.stg{grid-template-columns:1fr}.sti{border-radius:28px}}
 .tf-ch{display:none}html.cur-chf .tf-ch{display:block}html.cur-chf .tf-fr{display:none}.tf-ch .plans{grid-template-columns:repeat(4,1fr);gap:16px}.tf-ch .pl{padding:30px 26px}.tf-ch .pl h3{font-size:26px}.tf-ch .pl .pp{font-size:clamp(34px,3vw,48px)}.tf-ch .pl .pp small{font-size:15px}.tf-note{margin-top:18px;font-size:14px;color:var(--mut)}@media(max-width:1180px){.tf-ch .plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.tf-ch .plans{grid-template-columns:1fr}}
+
+html.bd .bd-t{opacity:1!important;transform:none!important;position:relative}
+html.bd .bd-t.pl.hot.bd-in{transform:scale(1.03)!important;transition:transform .8s cubic-bezier(.2,.9,.1,1) .9s}
+html.bd .bd-t>:not(.bd-f){opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.1,1),filter .6s ease;transition-delay:calc(.5s + var(--i,0)*70ms)}
+html.bd .bd-t.bd-in>:not(.bd-f){opacity:1;transform:none;filter:none}
+html.bd .bd-t{transition:background-color .55s ease .4s,box-shadow .55s ease .4s}
+.bd-f{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.bd-f rect{fill:none;stroke:#6b4cff;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1),opacity .5s ease 1.4s}
+.bd-in>.bd-f rect{stroke-dashoffset:0;opacity:0}
+html.bd .bd-h{clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.2,.9,.1,1)}
+html.bd .bd-h.bd-in{clip-path:inset(-20% -10% -30% -10%);transform:none}
+html.bd .bd-b{transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .4s ease}
+html.bd .bd-b.bd-in{transform:none;opacity:1}
 </style><style>
 footer .fb nav a{color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 footer .fb nav a:hover,footer .fb nav a:focus-visible{color:#fff;border-color:#6b4cff}
@@ -268,4 +281,28 @@ document.getElementById('lgx').addEventListener('click',close);
 d.addEventListener('click',e=>{if(e.target===d)close()});
 d.querySelectorAll('[data-lgq]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();close();const t=document.getElementById('qz');if(t)t.scrollIntoView({behavior:'smooth'})}));
 document.getElementById('lgclr').addEventListener('click',()=>{document.cookie='nv_langue=; path=/; max-age=0';['nv_langue','nv-a11y','nv-cur'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});document.getElementById('lgok').hidden=false});
-const h=location.hash.slice(1);if(ids.includes(h))open(h)})();</script><script>(function(){if(!/^https?:$/.test(location.protocol))return;let F=null;try{F=new URLSearchParams(location.search).get('pays');if(F==='auto'){sessionStorage.removeItem('nv_pays');F=null}else if(F)sessionStorage.setItem('nv_pays',F);else F=sessionStorage.getItem('nv_pays')}catch(e){}if(F&&window.nvPick){const g=window.nvPick(String(F).toUpperCase());window.nvGeo=g;window.nvAuto=1;try{if(window.setL&&g.lang!==window.nvL)window.setL(g.lang);if(window.nvSetC)window.nvSetC(g.devise)}finally{window.nvAuto=0}return}let a=null,b=null;try{a=localStorage.getItem('nv_langue');b=localStorage.getItem('nv-cur')}catch(e){}if(!a&&/(?:^|;\s*)nv_langue=/.test(document.cookie))a=1;const ac=window.AbortController?new AbortController():null;if(ac)setTimeout(()=>ac.abort(),3000);fetch('/geo',{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.country||!window.nvPick)return;const g=window.nvPick(String(j.country).toUpperCase());window.nvGeo=g;window.nvAuto=1;try{if(!a&&window.setL&&g.lang!==window.nvL)window.setL(g.lang);if(!b&&window.nvSetC)window.nvSetC(g.devise)}finally{window.nvAuto=0}}).catch(()=>{})})();</script></body></html>
+const h=location.hash.slice(1);if(ids.includes(h))open(h)})();</script><script>(function(){if(!/^https?:$/.test(location.protocol))return;let F=null;try{F=new URLSearchParams(location.search).get('pays');if(F==='auto'){sessionStorage.removeItem('nv_pays');F=null}else if(F)sessionStorage.setItem('nv_pays',F);else F=sessionStorage.getItem('nv_pays')}catch(e){}if(F&&window.nvPick){const g=window.nvPick(String(F).toUpperCase());window.nvGeo=g;window.nvAuto=1;try{if(window.setL&&g.lang!==window.nvL)window.setL(g.lang);if(window.nvSetC)window.nvSetC(g.devise)}finally{window.nvAuto=0}return}let a=null,b=null;try{a=localStorage.getItem('nv_langue');b=localStorage.getItem('nv-cur')}catch(e){}if(!a&&/(?:^|;\s*)nv_langue=/.test(document.cookie))a=1;const ac=window.AbortController?new AbortController():null;if(ac)setTimeout(()=>ac.abort(),3000);fetch('/geo',{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.country||!window.nvPick)return;const g=window.nvPick(String(j.country).toUpperCase());window.nvGeo=g;window.nvAuto=1;try{if(!a&&window.setL&&g.lang!==window.nvL)window.setL(g.lang);if(!b&&window.nvSetC)window.nvSetC(g.devise)}finally{window.nvAuto=0}}).catch(()=>{})})();</script><script>(function(){const H=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');
+const still=()=>mq.matches||H.classList.contains('a11y');
+const T=[...document.querySelectorAll('.pl,.box,.mc,.sti,.st,details')].filter(e=>!e.closest('.hero'));
+const Hs=[...document.querySelectorAll('section:not(.hero) h2')].filter(e=>!e.classList.contains('rv')&&!e.closest('.lgp,dialog'));
+const B=[...document.querySelectorAll('section:not(.hero) .round')];
+const N=[...document.querySelectorAll('.stn')];
+function count(e){const t=e.textContent,m=t.match(/\d+/);if(!m||e.dataset.bdc)return;e.dataset.bdc=1;const v=+m[0],t0=performance.now();
+ (function f(n){const k=Math.min(1,(n-t0)/1300),q=1-Math.pow(1-k,3);e.textContent=t.replace(m[0],Math.round(v*q));if(k<1)requestAnimationFrame(f)})(t0)}
+function frame(e){if(e.querySelector(':scope>.bd-f'))return;const r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','bd-f');s.setAttribute('aria-hidden','true');
+ s.innerHTML='<rect x="0" y="0" width="100%" height="100%" rx="'+r+'" pathLength="1"/>';e.appendChild(s);
+ [...e.children].forEach((c,i)=>{if(c!==s)c.style.setProperty('--i',i)})}
+let io=null;
+function on(){if(io)return;H.classList.add('bd');
+ T.forEach(e=>{e.classList.add('bd-t');frame(e);const bg=getComputedStyle(e).backgroundColor;e.dataset.bdbg=bg;e.style.backgroundColor='transparent';e.style.boxShadow='none'});
+ Hs.forEach(e=>e.classList.add('bd-h'));B.forEach(e=>e.classList.add('bd-b'));
+ io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;(e.__bdh||[e]).forEach(go);io.unobserve(e)}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ [...T,...B].forEach(e=>io.observe(e));Hs.forEach(h=>{const w=h.parentElement;(w.__bdh=w.__bdh||[]).push(h);io.observe(w)})}
+function go(e){e.classList.add('bd-in');if(e.dataset.bdbg){e.style.backgroundColor=e.dataset.bdbg;e.style.boxShadow=''}
+ if(e.classList.contains('sti'))e.querySelectorAll('.stn').forEach(count)}
+function off(){if(io){io.disconnect();io=null}[...T,...Hs,...B].forEach(e=>{e.classList.add('bd-in');if(e.dataset.bdbg){e.style.backgroundColor='';e.style.boxShadow=''}});H.classList.remove('bd')}
+function mode(){still()?off():on()}
+mq.addEventListener&&mq.addEventListener('change',mode);
+let last=still();new MutationObserver(()=>{const s=still();if(s!==last){last=s;mode()}}).observe(H,{attributes:true,attributeFilter:['class']});
+mode();})();</script></body></html>
